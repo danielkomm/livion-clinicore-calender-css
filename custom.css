@@ -11249,13 +11249,12 @@ body.ember-application .btn:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 22px 4px;
+    padding: 20px 4px;
     color: var(--lv-black);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    line-height: 1.4;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
 }
 
 .service-selector-group-name:hover,
@@ -11282,12 +11281,37 @@ body.ember-application .btn:focus-visible {
     color: #fff;
 }
 
+/* Kategorienamen ohne römische Zahlen.
+   Die Zahlen bleiben in Clinicore (für die Sortierung) und werden hier nur
+   optisch ersetzt. Zuordnung nach Position (1. bis 9. Kategorie).
+   WICHTIG: Wird in Clinicore eine Kategorie ergänzt, umbenannt oder
+   umsortiert, muss diese Liste angepasst werden. Kategorien ab Position 10
+   werden automatisch normal (mit Zahl) angezeigt. */
+.container > form > .form-group > h5:nth-of-type(-n+9) > .service-selector-group-name {
+    font-size: 0;
+}
+
+.container > form > .form-group > h5:nth-of-type(-n+9) > .service-selector-group-name::before {
+    font-size: 20px;
+}
+
+.container > form > .form-group > h5:nth-of-type(1) > .service-selector-group-name::before { content: "Nase & Schnarchen"; }
+.container > form > .form-group > h5:nth-of-type(2) > .service-selector-group-name::before { content: "Unterspritzungen (Botox & Hyaluronsäure)"; }
+.container > form > .form-group > h5:nth-of-type(3) > .service-selector-group-name::before { content: "Hautoptimierung"; }
+.container > form > .form-group > h5:nth-of-type(4) > .service-selector-group-name::before { content: "Gesichtschirurgie"; }
+.container > form > .form-group > h5:nth-of-type(5) > .service-selector-group-name::before { content: "Brustchirurgie"; }
+.container > form > .form-group > h5:nth-of-type(6) > .service-selector-group-name::before { content: "Körperchirurgie"; }
+.container > form > .form-group > h5:nth-of-type(7) > .service-selector-group-name::before { content: "Intimbehandlungen"; }
+.container > form > .form-group > h5:nth-of-type(8) > .service-selector-group-name::before { content: "Power Infusion"; }
+.container > form > .form-group > h5:nth-of-type(9) > .service-selector-group-name::before { content: "Höhentraining"; }
+
 /* =====================================================================
    SCHRITT 2 – Leistungskarten
    ===================================================================== */
 .service-selector-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 1fr;          /* alle Karten einer Kategorie gleich hoch */
     gap: 16px;
     margin: 4px 0 28px;
 }
@@ -11307,6 +11331,7 @@ body.ember-application .btn:focus-visible {
 }
 
 .service-selector-cards .card-body {
+    height: 100%;
     padding: 22px 22px 18px;
 }
 
@@ -11323,6 +11348,7 @@ body.ember-application .btn:focus-visible {
 }
 
 .service-selector-cards .card .card-subtitle {
+    margin-bottom: 18px !important;
     color: var(--lv-muted) !important;
     font-size: 13px;
     line-height: 1.45;
@@ -11330,12 +11356,14 @@ body.ember-application .btn:focus-visible {
 
 .service-selector-cards .card .d-flex.flex-row.mt-auto {
     align-items: center;
-    margin-top: 16px !important;
+    min-height: 59px;             /* Linie + Bildhöhe, auch bei Karten ohne Bilder gleich */
+    margin-top: auto !important;
     padding-top: 14px;
     border-top: 1px solid var(--lv-line);
 }
 
 .service-selector-cards .card .card-link:not(.card-images) {
+    margin-top: 0 !important;   /* Basis setzt margin-top: auto !important */
     padding: 0;
     color: var(--lv-muted);
     font-size: 11px;
@@ -11351,17 +11379,23 @@ body.ember-application .btn:focus-visible {
     color: var(--lv-black);
 }
 
+.service-selector-cards .card .card-link.card-images {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0;
+    line-height: 0;
+}
+
 .service-selector-cards .card .card-image {
-    width: 34px;
-    height: 34px;
-    max-width: 34px;
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
     object-fit: cover;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px var(--lv-line);
 }
 
 .service-selector-cards .card .card-image:not(:last-child) {
-    margin-right: -10px;
+    margin-right: -8px;
 }
 
 .lt-line-clamp__more {
@@ -11840,9 +11874,16 @@ body.ember-application .form-text a {
     }
 
     .service-selector-group-name {
-        padding: 18px 2px;
-        font-size: 13px;
-        letter-spacing: 1.2px;
+        padding: 16px 2px;
+        font-size: 17px;
+    }
+
+    .container > form > .form-group > h5:nth-of-type(-n+9) > .service-selector-group-name {
+        font-size: 0;
+    }
+
+    .container > form > .form-group > h5:nth-of-type(-n+9) > .service-selector-group-name::before {
+        font-size: 17px;
     }
 
     .service-selector-cards {
