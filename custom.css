@@ -12029,18 +12029,18 @@ body.ember-application .btn-primary {
     justify-content: center;
 }
 
-/* Absagen: zurückhaltend als Umriss, Rot erst beim Hover */
+/* Absagen: immer rot gefüllt, beim Hover etwas dunkler */
 body.ember-application .btn-danger {
     border: 1px solid #b3261e;
-    background-color: #fff;
-    color: #b3261e;
+    background-color: #b3261e;
+    color: #fff;
 }
 
 body.ember-application .btn-danger:hover,
 body.ember-application .btn-danger:focus,
 body.ember-application .btn-danger:not(:disabled):not(.disabled):active {
-    border-color: #b3261e;
-    background-color: #b3261e;
+    border-color: #8c1d17;
+    background-color: #8c1d17;
     color: #fff;
     box-shadow: none;
 }
