@@ -11720,6 +11720,13 @@ label.user-selector-label + .media.selected-user h5 {
     text-underline-offset: 3px;
 }
 
+.container > .media.selected-user + p {
+    margin: 12px 0 0;
+    padding: 0 4px;
+    color: var(--lv-muted);
+    font-size: 14px;
+}
+
 .container > .media.selected-user + hr {
     margin: 28px 0 20px;
 }
@@ -11811,13 +11818,13 @@ body.ember-application .invalid-feedback {
 /* Buttons */
 body.ember-application .btn-primary {
     height: 52px;
-    padding: 0 40px;
+    padding: 0 35px;
     border: 1px solid var(--lv-black);
     border-radius: var(--lv-radius-sm);
     background-color: var(--lv-black);
     color: #fff;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
     transition: background-color .4s var(--lv-ease), border-color .4s var(--lv-ease), color .4s var(--lv-ease);
@@ -11854,15 +11861,277 @@ body.ember-application .form-text a {
     box-shadow: var(--lv-shadow);
 }
 
+.birthday-calendar .ember-power-calendar-nav {
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.birthday-calendar .ember-power-calendar-nav-control {
+    color: var(--lv-black);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.birthday-calendar .ember-power-calendar-nav-control:hover {
+    color: var(--lv-gold-dark);
+}
+
+.birthday-calendar .ember-power-calendar-nav-title {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.birthday-calendar .power-calendar-select-month {
+    width: 108px;
+}
+
+.birthday-calendar .power-calendar-select-year {
+    width: 74px;
+}
+
+.birthday-calendar select {
+    height: 32px;
+    padding: 0 22px 0 8px;
+    border: 1px solid var(--lv-line-strong);
+    border-radius: var(--lv-radius-sm);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center / 10px 6px;
+    color: var(--lv-text);
+    font-family: var(--lv-font);
+    font-size: 13px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.birthday-calendar select:focus {
+    border-color: var(--lv-gold);
+    outline: 0;
+}
+
+.birthday-calendar .ember-power-calendar-weekday {
+    color: var(--lv-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.birthday-calendar .ember-power-calendar-day,
+.birthday-calendar .ember-power-calendar-day--current-month {
+    border-radius: var(--lv-radius-sm);
+    background-color: transparent;
+    color: var(--lv-text);
+    font-size: 14px;
+}
+
+.birthday-calendar .ember-power-calendar-day--other-month {
+    color: #c4beb2;
+}
+
 .birthday-calendar .ember-power-calendar-day--today,
-.birthday-calendar .ember-power-calendar-day:not([disabled]):hover {
+.birthday-calendar .ember-power-calendar-day:not([disabled]):hover,
+.birthday-calendar .ember-power-calendar-day--other-month:not([disabled]):hover {
     background-color: var(--lv-sand);
+    color: var(--lv-black);
 }
 
 .birthday-calendar .ember-power-calendar-day--selected,
 .birthday-calendar .ember-power-calendar-day--selected:not([disabled]):hover {
     background-color: var(--lv-black);
     color: #fff;
+}
+
+/* =====================================================================
+   TERMIN ANPASSEN / UMBUCHEN / ABSAGEN  (+ allgemeine Elemente)
+   Seiten aus dem Link in der Bestätigungsmail:
+   /livion/appointments/<id>, …/cancel, Umbuchen (Dropdown-Ansicht)
+   ===================================================================== */
+
+/* Überschriften wie livion.de (Versalien, fett) */
+body.ember-application .container > h1 {
+    margin: 8px 0 16px;
+    color: var(--lv-black);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+body.ember-application .container > p {
+    color: var(--lv-text);
+}
+
+body.ember-application .container > p strong {
+    color: var(--lv-black);
+    font-weight: 700;
+}
+
+/* Links im Fließtext */
+body.ember-application .container > p a:not(.btn),
+body.ember-application .alert a {
+    color: var(--lv-gold-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.ember-application .container > p a:not(.btn):hover {
+    color: var(--lv-black);
+}
+
+/* Freistehende Labels (z. B. „Grund (optional)“) wie die Formular-Labels */
+body.ember-application .form-group > label:not(.user-selector-label):not(.form-check-label) {
+    margin-bottom: 8px;
+    color: var(--lv-black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+/* Button-Reihen: gleichmäßiger Abstand, umbrechen auf dem Handy */
+body.ember-application .container > p:has(> .btn) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Alle Button-Varianten: gleiche Form wie „Weiter“/„Umbuchen“ */
+body.ember-application .btn-danger,
+body.ember-application .container > p > .btn-secondary,
+body.ember-application .btn-outline-primary,
+body.ember-application .btn-outline-secondary,
+body.ember-application .btn-light,
+body.ember-application .btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    margin: 0;
+    padding: 0 35px;
+    border-radius: var(--lv-radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: none;
+    transition: background-color .4s var(--lv-ease), border-color .4s var(--lv-ease), color .4s var(--lv-ease);
+}
+
+body.ember-application .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Absagen: zurückhaltend als Umriss, Rot erst beim Hover */
+body.ember-application .btn-danger {
+    border: 1px solid #b3261e;
+    background-color: #fff;
+    color: #b3261e;
+}
+
+body.ember-application .btn-danger:hover,
+body.ember-application .btn-danger:focus,
+body.ember-application .btn-danger:not(:disabled):not(.disabled):active {
+    border-color: #b3261e;
+    background-color: #b3261e;
+    color: #fff;
+    box-shadow: none;
+}
+
+/* Sekundär: weiß mit schwarzem Rand */
+body.ember-application .container > p > .btn-secondary,
+body.ember-application .btn-outline-primary,
+body.ember-application .btn-outline-secondary,
+body.ember-application .btn-light {
+    border: 1px solid var(--lv-black);
+    background-color: #fff;
+    color: var(--lv-black);
+}
+
+body.ember-application .container > p > .btn-secondary:hover,
+body.ember-application .btn-outline-primary:hover,
+body.ember-application .btn-outline-secondary:hover,
+body.ember-application .btn-light:hover {
+    border-color: var(--lv-black);
+    background-color: var(--lv-black);
+    color: #fff;
+}
+
+body.ember-application .btn-success {
+    border: 1px solid var(--lv-black);
+    background-color: var(--lv-black);
+    color: #fff;
+}
+
+body.ember-application .btn-success:hover {
+    border-color: var(--lv-gold);
+    background-color: var(--lv-gold);
+    color: var(--lv-black);
+}
+
+body.ember-application .btn-link {
+    padding: 0;
+    color: var(--lv-gold-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Dropdown (Leistungsauswahl beim Umbuchen) wie die Eingabefelder */
+body.ember-application select#service-selector,
+body.ember-application select.form-control {
+    height: 48px;
+    padding: 0 44px 0 14px;
+    border: 1px solid var(--lv-line-strong);
+    border-radius: var(--lv-radius-sm);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 12px 8px;
+    color: var(--lv-text);
+    font-family: var(--lv-font);
+    font-size: 15px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color .3s var(--lv-ease), box-shadow .3s var(--lv-ease);
+}
+
+body.ember-application select#service-selector:hover,
+body.ember-application select.form-control:hover {
+    border-color: #bdb4a2;
+}
+
+body.ember-application select#service-selector:focus,
+body.ember-application select.form-control:focus {
+    border-color: var(--lv-gold);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, .22);
+}
+
+/* Hinweise (Bestätigung, Fehler, Info) */
+body.ember-application .alert {
+    padding: 16px 20px;
+    border: 1px solid var(--lv-line);
+    border-left: 3px solid var(--lv-gold);
+    border-radius: var(--lv-radius);
+    background: var(--lv-sand);
+    color: var(--lv-text);
+    font-size: 14px;
+}
+
+body.ember-application .alert-success {
+    border-left-color: #2e7d4f;
+}
+
+body.ember-application .alert-danger,
+body.ember-application .alert-warning {
+    border-left-color: #b3261e;
 }
 
 /* =====================================================================
@@ -11933,8 +12202,13 @@ body.ember-application .form-text a {
         padding-top: 0;
     }
 
-    body.ember-application .btn-primary {
+    body.ember-application .btn-primary,
+    body.ember-application .container > p > .btn {
         width: 100%;
+    }
+
+    body.ember-application .container > h1 {
+        font-size: 22px;
     }
 }
 
