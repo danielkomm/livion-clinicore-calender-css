@@ -11993,8 +11993,10 @@ body.ember-application .form-group > label:not(.user-selector-label):not(.form-c
     text-transform: uppercase;
 }
 
-/* Button-Reihen: gleichmäßiger Abstand, umbrechen auf dem Handy */
-body.ember-application .container > p:has(> .btn) {
+/* Button-Reihen: gleichmäßiger Abstand, umbrechen auf dem Handy.
+   Nicht bei Text-Links (.btn-link), z. B. „SMS erneut senden“ im Fließtext
+   des SMS-Bestätigungsschritts: dort würde Flex den Satz zerreißen. */
+body.ember-application .container > p:has(> .btn:not(.btn-link)) {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -12078,6 +12080,8 @@ body.ember-application .btn-success:hover {
 
 body.ember-application .btn-link {
     padding: 0;
+    font-size: inherit;
+    vertical-align: baseline;
     color: var(--lv-gold-dark);
     font-weight: 700;
     text-decoration: underline;
@@ -12203,7 +12207,7 @@ body.ember-application .alert-warning {
     }
 
     body.ember-application .btn-primary,
-    body.ember-application .container > p > .btn {
+    body.ember-application .container > p > .btn:not(.btn-link) {
         width: 100%;
     }
 
